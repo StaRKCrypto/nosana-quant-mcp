@@ -1,0 +1,4 @@
+name = "nosana-quant-mcp"
+pages_build_output_dir = "dashboard"
+compatibility_date = "2026-12-01"
+compatibility_flags = ["nodejs_compat"]

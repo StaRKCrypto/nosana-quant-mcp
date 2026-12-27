@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Nosana Quant MCP — Live GPU Research Console</title>
+<meta name="description" content="Open-source MCP server and live dashboard that turns real-time Hyperliquid, Polymarket, Binance, Bybit and OKX data into validated research jobs on Nosana decentralized GPUs." />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2305070b'/%3E%3Cpath d='M8 22V10l8 8 8-8v12' stroke='%235ef2c6' stroke-width='2.5' fill='none'/%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<div class="bg-grid" aria-hidden="true"></div>
+<div class="bg-glow" aria-hidden="true"></div>
+
+<header class="top">
+  <a class="brand" href="#top">
+    <span class="logo" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M8 22V10l8 8 8-8v12" /></svg></span>
+    <span class="brand-text"><b>NOSANA<span>QUANT</span></b><small>MCP · GPU Research Console</small></span>
+  </a>
+  <nav class="nav">
+    <a href="#markets">Live markets</a>
+    <a href="#builder">Job builder</a>
+    <a href="#mcp">MCP explorer</a>
+    <a href="#gpus">Nosana GPUs</a>
+    <a href="https://github.com/StaRKCrypto/nosana-quant-mcp" target="_blank" rel="noopener">GitHub ↗</a>
+  </nav>
+  <div class="live-pill" id="livePill"><i></i><span>connecting</span></div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="hero-copy">
+      <div class="eyebrow"><span class="dot"></span> Open source · Model Context Protocol · Nosana decentralized GPUs</div>
+      <h1>Live market intelligence,<br /><em>scheduled on Nosana GPUs.</em></h1>
+      <p>An MCP server that lets any AI agent pull real-time perpetual futures and prediction-market data, compile it into grounded research prompts, and generate, validate, submit and poll GPU inference jobs on the Nosana network using Nosana's official job schema and SDK.</p>
+      <div class="cta">
+        <a class="btn primary" href="#builder">Open job builder</a>
+        <a class="btn" href="#mcp">Explore MCP tools</a>
+        <code class="install">npx -y github:StaRKCrypto/nosana-quant-mcp</code>
+      </div>
+      <div class="hero-stats" id="heroStats">
+        <div><small>Hyperliquid perps</small><b data-k="hl">—</b></div>
+        <div><small>Polymarket 24h leaders</small><b data-k="pm">—</b></div>
+        <div><small>Nosana GPU markets</small><b data-k="nm">—</b></div>
+        <div><small>NOS price</small><b data-k="nos">—</b></div>
+        <div><small>Nosana jobs completed</small><b data-k="jc">—</b></div>
+      </div>
+    </div>
+    <div class="hero-panel">
+      <div class="panel-head"><span>PIPELINE</span><span class="mono" id="heroClock">—</span></div>
+      <ol class="flow">
+        <li><span>01</span><div><b>Live snapshot</b><small>Hyperliquid · Polymarket · Binance · Bybit · OKX</small></div></li>
+        <li><span>02</span><div><b>Grounded prompt</b><small>Data-only instructions, no invented numbers</small></div></li>
+        <li><span>03</span><div><b>Nosana job spec</b><small>vLLM / Ollama / Python · official schema validation</small></div></li>
+        <li><span>04</span><div><b>IPFS pin + POST /jobs/list</b><small>Credits API key or Solana wallet</small></div></li>
+        <li><span>05</span><div><b>Poll GET /jobs/{address}</b><small>State, node, IPFS result</small></div></li>
+      </ol>
+      <div class="ticker" id="ticker" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <section id="markets" class="section">
+    <div class="section-head">
+      <div><div class="kicker">01 / Live feeds</div><h2>Market data, straight from the source</h2></div>
+      <div class="refresh"><span class="mono" id="marketsUpdated">—</span><button class="btn small" id="refreshMarkets">Refresh</button></div>
+    </div>
+    <div class="grid-2">
+      <article class="card">
+        <div class="card-head"><h3>Hyperliquid perpetuals</h3><span class="src">POST api.hyperliquid.xyz/info · metaAndAssetCtxs</span></div>
+        <div class="table-wrap"><table id="hlTable"><thead><tr><th>Coin</th><th>Mark</th><th>24h</th><th>Funding / hr</th><th>Funding APR</th><th>Open interest</th><th>24h volume</th></tr></thead><tbody><tr><td colspan="7" class="muted">Loading live data…</td></tr></tbody></table></div>
+      </article>
+      <article class="card">
+        <div class="card-head"><h3>Polymarket · top by 24h volume</h3><span class="src">GET gamma-api.polymarket.com/markets</span></div>
+        <div class="pm-list" id="pmList"><div class="muted">Loading live data…</div></div>
+      </article>
+    </div>
+    <article class="card">
+      <div class="card-head"><h3>Cross-venue funding</h3><div class="seg" id="coinSeg"><button data-coin="BTC" class="on">BTC</button><button data-coin="ETH">ETH</button><button data-coin="SOL">SOL</button><button data-coin="HYPE">HYPE</button></div></div>
+      <div class="venues" id="venues"><div class="muted">Loading live data…</div></div>
+    </article>
+  </section>
+
+  <section id="builder" class="section">
+    <div class="section-head">
+      <div><div class="kicker">02 / Nosana GPU job builder</div><h2>Generate & validate a runnable job definition</h2></div>
+      <div class="refresh"><span class="mono">schema: Nosana job definition v0.1</span></div>
+    </div>
+    <div class="builder">
+      <form class="card controls" id="builderForm" autocomplete="off">
+        <label>Engine
+          <div class="seg wide" id="engineSeg"><button type="button" data-engine="python">Python research</button><button type="button" data-engine="ollama" class="on">Ollama</button><button type="button" data-engine="vllm">vLLM</button></div>
+        </label>
+        <label>Research type
+          <select id="researchSel"><option value="funding_regime">Funding regime (perps, cross-venue)</option><option value="polymarket_brief">Polymarket brief</option><option value="market_overview" selected>Market overview</option></select>
+        </label>
+        <label>Coins <input id="coinsIn" value="BTC,ETH,SOL" spellcheck="false" /></label>
+        <label>Model <input id="modelIn" placeholder="default" spellcheck="false" /></label>
+        <div class="row2">
+          <label>Rows <input id="limitIn" type="number" min="1" max="50" value="15" /></label>
+          <label>Min VRAM (MB) <input id="vramIn" type="number" min="1024" step="1024" placeholder="auto" /></label>
+        </div>
+        <label>Polymarket filter <input id="queryIn" placeholder="optional keyword" spellcheck="false" /></label>
+        <label class="check"><input type="checkbox" id="serveIn" /> Service mode (keep inference endpoint alive)</label>
+        <button class="btn primary full" type="submit" id="buildBtn">Build from live data</button>
+        <div class="hint">The spec embeds the stdlib Python runner and a base64 snapshot of live data fetched right now as a fallback. At run time the container fetches fresh data itself.</div>
+      </form>
+      <div class="card spec">
+        <div class="card-head"><h3>Job definition</h3><div class="spec-actions"><span id="validBadge" class="badge">not built</span><button class="btn small" id="copySpec">Copy</button><button class="btn small" id="downloadSpec">Download</button></div></div>
+        <pre id="specOut" class="code">Choose options and build a job from live data.</pre>
+        <div class="validation" id="validationOut"></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-head"><h3>Validator</h3><span class="src">POST /api/validate · official @nosana/kit validateJobDefinition</span></div>
+      <div class="validator">
+        <textarea id="validateIn" spellcheck="false" placeholder="Paste any Nosana job definition JSON…"></textarea>
+        <div class="validator-side"><button class="btn" id="validateBtn">Validate JSON</button><button class="btn ghost" id="loadBroken">Load invalid example</button><div id="validateOut" class="validation"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="mcp" class="section">
+    <div class="section-head">
+      <div><div class="kicker">03 / MCP tool explorer</div><h2>Twelve tools for agents</h2></div>
+      <div class="refresh"><span class="mono">transport: stdio</span></div>
+    </div>
+    <div class="mcp">
+      <div class="card tool-list" id="toolList"></div>
+      <div class="card tool-detail">
+        <div class="card-head"><h3 id="toolName">—</h3><span class="src" id="toolKind"></span></div>
+        <p id="toolDesc" class="muted"></p>
+        <div id="toolArgs" class="tool-args"></div>
+        <div class="tool-actions"><button class="btn primary" id="runTool">Run live</button><span class="mono muted" id="toolTiming"></span></div>
+        <pre class="code" id="toolOut">Select a tool and run it.</pre>
+      </div>
+    </div>
+    <div class="card config">
+      <div class="card-head"><h3>Connect the MCP server</h3></div>
+      <pre class="code">{
+  "mcpServers": {
+    "nosana-quant": {
+      "command": "npx",
+      "args": ["-y", "nosana-quant-mcp"],
+      "env": { "NOSANA_API_KEY": "nos_..." }
+    }
+  }
+}</pre>
+    </div>
+  </section>
+
+  <section id="gpus" class="section">
+    <div class="section-head">
+      <div><div class="kicker">04 / Nosana network</div><h2>GPU markets & job lookup</h2></div>
+      <div class="refresh"><span class="mono" id="gpuUpdated">—</span></div>
+    </div>
+    <div class="grid-2">
+      <article class="card">
+        <div class="card-head"><h3>GPU markets</h3><span class="src">GET api.nosana.com/markets</span></div>
+        <div class="table-wrap"><table id="gpuTable"><thead><tr><th>Market</th><th>Type</th><th>USD / hr</th><th>Address</th></tr></thead><tbody><tr><td colspan="4" class="muted">Loading…</td></tr></tbody></table></div>
+      </article>
+      <article class="card">
+        <div class="card-head"><h3>Job lookup</h3><span class="src">GET api.nosana.com/jobs/{address}</span></div>
+        <div class="lookup"><input id="jobAddr" placeholder="Nosana job address" spellcheck="false" /><button class="btn" id="jobLookup">Look up</button></div>
+        <div class="lookup-hint muted">Try a currently listed job: <button class="link" id="recentJob">load a recent network job</button></div>
+        <pre class="code" id="jobOut">Enter a job address.</pre>
+      </article>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div>Built by <b>StaRK Systems</b> · MIT licensed · <a href="https://github.com/StaRKCrypto/nosana-quant-mcp" target="_blank" rel="noopener">StaRKCrypto/nosana-quant-mcp</a></div>
+  <div class="muted">All market figures are fetched live from public APIs at page load. Research output is not financial advice.</div>
+</footer>
+<script src="app.js" type="module"></script>
+</body>
+</html>

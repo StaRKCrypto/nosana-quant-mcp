@@ -1,0 +1,50 @@
+{
+  "name": "nosana-quant-mcp",
+  "version": "0.1.0",
+  "description": "MCP server + live dashboard that turns live Hyperliquid, Polymarket and CEX perp data into research jobs on Nosana decentralized GPUs.",
+  "type": "module",
+  "license": "MIT",
+  "bin": {
+    "nosana-quant-mcp": "dist/index.js",
+    "nosana-quant": "dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE",
+    "examples"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "start": "node dist/index.js",
+    "cli": "node dist/cli.js",
+    "test": "npm run build && node scripts/smoke.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "keywords": [
+    "mcp",
+    "nosana",
+    "gpu",
+    "model-context-protocol",
+    "hyperliquid",
+    "polymarket",
+    "solana",
+    "llm"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/StaRKCrypto/nosana-quant-mcp.git"
+  },
+  "homepage": "https://nosana-quant-mcp.pages.dev",
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "typescript": "^7.1.2"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.3",
+    "@nosana/kit": "^3.2.4",
+    "zod": "^4.6.7"
+  }
+}
