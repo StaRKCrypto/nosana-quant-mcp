@@ -4,6 +4,8 @@
 
 [![Live dashboard](https://img.shields.io/badge/dashboard-nosana--quant--mcp.pages.dev-5ef2c6)](https://nosana-quant-mcp.pages.dev)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-starkcrypto-nosana-quant-mcp-6a8b9cb1/badge.svg)](https://www.tensorblock.co/mcp/servers/github-starkcrypto-nosana-quant-mcp-6a8b9cb1)
+
 
 **Live demo:** https://nosana-quant-mcp.pages.dev
 
