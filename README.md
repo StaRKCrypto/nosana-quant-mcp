@@ -7,6 +7,12 @@
 
 **Live demo:** https://nosana-quant-mcp.pages.dev
 
+## Glama listing
+
+[![StaRKCrypto/nosana-quant-mcp MCP server](https://glama.ai/mcp/servers/StaRKCrypto/nosana-quant-mcp/badges/score.svg)](https://glama.ai/mcp/servers/StaRKCrypto/nosana-quant-mcp)
+
+The server is listed on Glama: https://glama.ai/mcp/servers/StaRKCrypto/nosana-quant-mcp. There you can browse its 12 tools and check its quality score, and test it online with the [MCP Inspector](https://glama.ai/mcp/inspector) before installing it.
+
 `nosana-quant-mcp` is an open-source TypeScript MCP server plus a live web console. An agent can:
 
 1. pull **real-time** perpetual-futures data (Hyperliquid, Binance USD-M, Bybit, OKX) and **Polymarket** markets,
