@@ -2,10 +2,10 @@
 
 **Live crypto & prediction-market research, scheduled on [Nosana](https://nosana.com) decentralized GPUs — exposed to AI agents over the Model Context Protocol.**
 
-[![Live dashboard](https://img.shields.io/badge/dashboard-nosana--quant--mcp.pages.dev-5ef2c6)](https://nosana-quant-mcp.pages.dev)
+[![Live dashboard](https://img.shields.io/badge/dashboard-nosana--quant--mcp.pages.dev-5ef2c6)](https://tools.stark-bot.com/nosana/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-**Live demo:** https://nosana-quant-mcp.pages.dev
+**Live demo:** https://tools.stark-bot.com/nosana/
 
 ## Glama listing
 
@@ -182,7 +182,7 @@ Credit-paid jobs must use `timeout >= 3600` seconds.
 
 ## Dashboard
 
-https://nosana-quant-mcp.pages.dev
+https://tools.stark-bot.com/nosana/
 
 - Live Hyperliquid perp table, Polymarket leaders and cross-venue funding (BTC/ETH/SOL/HYPE), refreshed every 60 s.
 - Interactive Nosana job-spec builder (engine, research type, coins, model, VRAM, service mode) with official-schema validation, copy and download.
